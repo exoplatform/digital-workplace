@@ -57,7 +57,7 @@
           <header>
               <v-flex class="document-timeline-header d-flex mx-3 my-2">
                   <div class="header d-flex align-center">
-                      <a class="body-1 text-uppercase text-sub-title px-0" href="$documentsBaseLink">$header</a>
+                      <% /* displayed as text, not compiled */ %><a class="body-1 text-uppercase text-sub-title px-0" href="<%=HTMLEntityEncoder.getInstance().encodeHTMLAttribute(documentsBaseLink)%>" v-pre><%=HTMLEntityEncoder.getInstance().encode(header)%></a>
                   </div>
                   <v-spacer></v-spacer>
                   <v-btn
@@ -98,7 +98,7 @@
                      String moveLeftAction = uicomponent.event("MoveLeft", tabId);
                      String moveRightAction = uicomponent.event("MoveRight", tabId);
                  %>
-                <a data-toggle="tab" data-target="#$tabId-tab" onclick="<%= selectTab %>"><%=title%></a>
+                <% /* displayed as text, not compiled */ %><a data-toggle="tab" data-target="#$tabId-tab" onclick="<%= selectTab %>" v-pre><%=title%></a>
                <v-menu
                   v-custom-click-outside="closeDropDownList"
                   bottom
@@ -128,7 +128,7 @@
                   </v-list>
                </v-menu>
                  <%} else {%>
-                     <a class="tabsTitle"><%=title%></a>
+                     <% /* displayed as text, not compiled */ %><a class="tabsTitle" v-pre><%=title%></a>
                  <%} %>
               </v-tab>
           <%
@@ -163,7 +163,7 @@
                 if(uiChild.isRendered()) active = "in active";
             %>
                 <v-tab-item eager class="v-window-item $tabItemClass" $tabItemStyle>
-                    <% uicomponent.renderUIComponent(uiChild);%>
+                    <% /* the content is not compiled by the tab's Vue */ %><div v-pre><% uicomponent.renderUIComponent(uiChild);%></div>
                 </v-tab-item>
             <%
                 tabItemClass = "";
